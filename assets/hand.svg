@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 85">
+  <defs>
+    <filter id="nib" x="-5%" y="-10%" width="110%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".56" numOctaves="3" seed="9" result="paper"/>
+      <feDisplacementMap in="SourceGraphic" in2="paper" scale="1.7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <g id="script" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 33 Q16 29 25 23 Q29 20 26 25 C22 32 9 55 4 68 C7 57 21 36 30 29 C45 16 50 23 38 34 C32 39 23 41 20 37 C25 40 40 38 49 30"/>
+      <path d="M66 24 C63 19 52 25 46 33 C37 47 59 34 67 23 C63 30 57 38 62 38 Q67 39 82 24 M81 24 L72 37 C76 32 85 22 88 21 C87 26 88 29 99 25 M111 25 C109 19 100 22 92 31 C80 46 102 35 112 23 C101 38 104 42 120 32"/>
+      <path d="M162 24 C165 16 152 20 147 25 C140 32 161 28 154 35 C150 39 138 39 137 36 M135 38L147 28"/>
+      <path d="M185 23 C185 18 173 22 166 31 C158 43 177 35 187 21 C176 38 181 40 196 30"/>
+      <path d="M207 8 Q205 14 199 17 M206 7 L204 11"/>
+      <path d="M213 23 C210 27 204 37 210 37 C215 37 225 27 229 22 C221 34 208 65 200 62 C192 58 217 40 230 35 Q241 30 244 26"/>
+      <path d="M250 22 C244 19 232 35 240 37 C250 39 257 20 249 22 C244 24 248 34 263 28"/>
+      <path d="M66 66 Q119 55 196 57 M90 61 Q142 55 179 56" stroke-width="1.35"/>
+    </g>
+  </defs>
+  <g filter="url(#nib)" color="#2f4e88">
+    <use href="#script" stroke-width="2.05"/>
+    <use href="#script" stroke-width="1.2" transform="translate(.65 .6)" opacity=".65"/>
+    <path d="M6 66Q14 45 27 23M202 61Q211 58 227 25M35 36Q46 28 43 24M62 28L56 34M87 37Q89 30 99 25M141 36Q144 39 152 36M169 29L165 35M242 36Q251 34 252 25" fill="none" stroke="currentColor" stroke-width="1.55"/>
+  </g>
+</svg>
