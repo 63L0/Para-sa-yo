@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <defs>
+    <filter id="stain" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="4" seed="21" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="5.5"/>
+    </filter>
+  </defs>
+  <g filter="url(#stain)" stroke="#8b6240" stroke-linecap="round">
+    <circle cx="90" cy="90" r="68" stroke-width="5.5" opacity=".32"/>
+    <circle cx="91.5" cy="89" r="66.5" stroke-width="1.8" opacity=".48" stroke-dasharray="145 18 92 14 110 22"/>
+    <path d="M36 48A68 68 0 0 1 132 34" stroke-width="7.5" opacity=".24"/>
+    <path d="M148 124A68 68 0 0 1 64 154" stroke-width="4" opacity=".28"/>
+    <circle cx="88" cy="91" r="71.5" stroke-width="1.1" opacity=".2" stroke-dasharray="60 35 120 40"/>
+  </g>
+</svg>

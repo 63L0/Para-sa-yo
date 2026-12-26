@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 14" fill="none">
+  <defs>
+    <filter id="nib" x="-8%" y="-20%" width="116%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".52" numOctaves="3" seed="23" result="paper"/>
+      <feDisplacementMap in="SourceGraphic" in2="paper" scale="1.2"/>
+    </filter>
+  </defs>
+  <g filter="url(#nib)" fill="#34578c" stroke="#34578c" stroke-linecap="round">
+    <path stroke-width="1.05" opacity=".48" d="M6 7.2Q16 6.4 25 7.1M59 7Q69 6.6 78 7.3"/>
+    <circle cx="33.5" cy="7.2" r="1.45" stroke="none" opacity=".82"/>
+    <circle cx="42" cy="6.6" r="1.75" stroke="none" opacity=".92"/>
+    <circle cx="50.5" cy="7.3" r="1.45" stroke="none" opacity=".82"/>
+  </g>
+</svg>

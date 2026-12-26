@@ -12,6 +12,7 @@
 }
 
 :root {
+  color-scheme: light only;
   --ink: #252e48;
   --blue: #34578c;
   --ivory: #fcf6eb;
@@ -57,7 +58,7 @@ body, p, blockquote { margin: 0 }
   overflow: clip;
 }
 #cover::before { opacity: .27; background-size: 504px }
-button {
+#cover button {
   display: block;
   padding: 0;
   border: 0;
@@ -73,7 +74,7 @@ button {
   -webkit-tap-highlight-color: transparent;
   margin-top: min(4vh, 3rem);
 }
-button:focus-visible { outline: 2px solid var(--blue); outline-offset: 14px }
+#cover button:focus-visible { outline: 2px solid var(--blue); outline-offset: 14px }
 .envelope {
   display: block;
   width: 100%;
@@ -167,10 +168,10 @@ button:focus-visible { outline: 2px solid var(--blue); outline-offset: 14px }
 .invitation svg { width: 1.56em; height: 2.2em; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  button:hover .envelope { transform: translateY(-3px) rotate(-1.35deg) }
+  #cover button:hover .envelope { transform: translateY(-3px) rotate(-1.35deg) }
 }
 @media (max-height: 520px) {
-  button { width: min(82vw, 430px, 86vh, 100%); margin-top: 0 }
+  #cover button { width: min(82vw, 430px, 86vh, 100%); margin-top: 0 }
   .invitation { padding-top: .75em; gap: .23em }
   .invitation svg { height: 1.4em }
 }
@@ -215,6 +216,20 @@ button:focus-visible { outline: 2px solid var(--blue); outline-offset: 14px }
            max(env(safe-area-inset-bottom), clamp(3.5rem, 10svh, 7rem))
            max(var(--margin), env(safe-area-inset-left));
   outline: none;
+  overflow-x: clip;
+}
+#progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--blue);
+  opacity: .42;
+  transform: scaleX(var(--p, 0));
+  transform-origin: left center;
+  pointer-events: none;
+  z-index: 10;
 }
 article {
   max-width: 28em;
@@ -235,6 +250,343 @@ blockquote {
   font-style: italic;
 }
 .pause { margin-block: clamp(3.4em, 11svh, 6em); text-align: center }
+.confession {
+  color: var(--blue);
+  font-size: clamp(1.45rem, 5.5vw, 1.8rem);
+  letter-spacing: .01em;
+}
+.confession strong { font-weight: inherit }
+.confession-ink {
+  display: inline-block;
+  background: url("assets/line.svg") left bottom / 100% .38em no-repeat;
+  padding: 0 .1em .18em;
+}
+
+/* Inline backspace micro-moment */
+.backspace {
+  position: relative;
+  display: inline;
+  cursor: pointer;
+  border-bottom: 1px dotted #34578c00;
+  transition: border-color .35s ease;
+}
+.backspace.settled {
+  border-bottom-color: #34578c3d;
+}
+.backspace.typing::after {
+  content: "";
+  display: inline-block;
+  width: 1.5px;
+  height: 1.02em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: var(--blue);
+  animation: caret-blink .85s steps(1, end) infinite;
+}
+@media (hover: hover) {
+  .backspace.settled:hover { border-bottom-color: var(--blue) }
+}
+
+/* Office coffee-ring watermark and shifting thought arrow */
+.office-note {
+  position: relative;
+  isolation: isolate;
+}
+.office-note > * + * { margin-top: 1.23em }
+.office-note blockquote { margin: 1.45em 0 1.45em 1.13em }
+.coffee-ring {
+  position: absolute;
+  top: -1.6em;
+  right: -3.2em;
+  width: clamp(8.5em, 28vw, 11.5em);
+  height: auto;
+  opacity: .09;
+  mix-blend-mode: multiply;
+  transform: rotate(-14deg);
+  pointer-events: none;
+  user-select: none;
+  z-index: -1;
+}
+.shift-bridge {
+  display: flex;
+  align-items: flex-start;
+  gap: .55em;
+}
+.shift-arrow {
+  flex: none;
+  width: 1.45em;
+  height: auto;
+  margin-top: -.1em;
+  margin-left: -.15em;
+  opacity: .76;
+  pointer-events: none;
+  user-select: none;
+}
+@media (min-width: 680px) {
+  .shift-bridge { position: relative; display: block }
+  .shift-arrow { position: absolute; left: -2.15em; top: -.05em; margin: 0 }
+}
+.ink-mark {
+  display: inline-block;
+  max-width: 100%;
+  background: url("assets/line.svg") left bottom / 100% .36em no-repeat;
+  line-height: 1.3;
+  padding-bottom: .18em;
+}
+.ink-divider {
+  display: block;
+  width: 3.4em;
+  height: auto;
+  margin: 2.5em auto 1.3em;
+  opacity: .52;
+  pointer-events: none;
+  user-select: none;
+}
+.ink-divider + .turn { margin-top: 1.35em }
+
+/* Secret-keeper hamster vignette */
+.secret-moment {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.4em;
+  margin-bottom: 1.8em;
+}
+.secret-hamster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .28em;
+  padding: .25em .4em;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--blue);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.secret-hamster:focus-visible { outline: 2px solid var(--blue); outline-offset: 6px }
+.hamster-sketch {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: clamp(6.5em, 29vw, 7.8em);
+  aspect-ratio: 1;
+  padding-bottom: .25em;
+}
+.hamster-sketch::after {
+  content: "";
+  position: absolute;
+  inset: auto 8% .08em 8%;
+  height: .55em;
+  opacity: .6;
+  background: url("assets/line.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: -1;
+}
+.hamster-sketch img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 82%;
+}
+.margin-whisper {
+  font-size: .84em;
+  font-style: italic;
+  line-height: 1.3;
+  opacity: .84;
+  min-height: 1.3em;
+  transition: opacity .25s ease;
+}
+
+/* Third Maya pose — admiring from afar */
+.afar-moment > * + * { margin-top: 1.23em }
+.sketch.afar {
+  width: min(56%, 8.2em);
+  aspect-ratio: 1.15;
+  margin: 1.15em auto 1.35em 0;
+}
+.sketch.afar::before {
+  background-image: url("assets/line.svg");
+  bottom: 1.5%;
+  height: 12%;
+  opacity: .62;
+}
+.afar .perched {
+  position: absolute;
+  width: 82%;
+  aspect-ratio: 1;
+  left: 8%;
+  bottom: -6%;
+  background: url("assets/maya.webp") right bottom / 300% 200% no-repeat;
+}
+
+/* Centerpiece hamster holding the folded confession note */
+.confession-moment {
+  margin-block: clamp(2.8em, 9svh, 4.8em);
+  text-align: center;
+}
+.hamster-seal {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .35em;
+  padding: .3em .6em;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--blue);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.hamster-seal:focus-visible { outline: 2px solid var(--blue); outline-offset: 8px }
+.hamster-stage {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: min(52vw, 9.8em);
+  aspect-ratio: 1;
+}
+.hamster-stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 10% .08em 10%;
+  height: .55em;
+  opacity: .56;
+  background: url("assets/line.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: -1;
+}
+.hamster-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 82%;
+  transition: opacity .35s ease, transform .4s cubic-bezier(.22, 1, .36, 1);
+}
+/* No-JS default: calm happy hamster + visible "I like you." */
+.hamster-stage .pose-hold { opacity: 0; transform: scale(.96) }
+.hamster-stage .pose-happy { opacity: 1; transform: scale(1) }
+.seal-prompt {
+  display: none;
+  font-size: .86em;
+  font-style: italic;
+  line-height: 1.35;
+  opacity: .84;
+  transition: opacity .28s ease, transform .28s ease;
+}
+.note-slip {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  max-width: 100%;
+  min-width: min(72vw, 12.8em);
+  margin: .7em auto .25em;
+  padding: .95em 2.1em 1.12em;
+  border-radius: 3px;
+  background: linear-gradient(176deg, #fffdf8, #faf0df 58%, #f4e5cb);
+  border: 1px solid #d4bf9d99;
+  box-shadow: 0 1px 2px #5c462b22, 0 10px 20px -12px #252e483d;
+  transform: rotate(-1.1deg);
+  transform-origin: top center;
+  transition: opacity .5s ease, max-height .58s cubic-bezier(.22, 1, .36, 1), margin .45s ease, padding .45s ease, border-width .3s ease, box-shadow .45s ease, transform .58s cubic-bezier(.22, 1, .36, 1);
+}
+.note-slip::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 50%;
+  height: 2px;
+  background: linear-gradient(#9b7f5a1e, #fffdf699);
+  pointer-events: none;
+}
+.note-slip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--tooth) repeat 50% top / 320px;
+  opacity: .09;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.note-slip .confession { margin: 0 }
+.confession-moment.sealed .hamster-stage .pose-hold { opacity: 1; transform: scale(1) }
+.confession-moment.sealed .hamster-stage .pose-happy { opacity: 0; transform: scale(.92) }
+.confession-moment.sealed .seal-prompt { display: block }
+.confession-moment.sealed .note-slip {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-block: 0;
+  padding-block: 0;
+  border-width: 0;
+  box-shadow: none;
+  transform: perspective(650px) rotateX(-55deg) scale(.86);
+}
+.confession-moment.revealed .seal-prompt {
+  display: block;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transform: translateY(-4px);
+}
+.confession-moment.revealed .note-slip {
+  max-height: 8em;
+  opacity: 1;
+  transform: perspective(650px) rotateX(0) rotate(-1.1deg) scale(1);
+}
+
+/* Hand-drawn mini QR doodle */
+.qr-moment > * + * { margin-top: .75em }
+.qr-doodle {
+  margin: .75em 0 .2em auto;
+  width: min(36%, 6.8em);
+}
+.qr-doodle img {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: .84;
+  mix-blend-mode: multiply;
+}
+
+/* Quiet closing links */
+.closing {
+  margin-top: clamp(3.5rem, 10svh, 6rem);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .8em;
+  font-size: .9rem;
+  color: var(--blue);
+  opacity: .72;
+}
+.closing button {
+  padding: .25em .15em;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  text-underline-offset: .26em;
+  text-decoration: underline transparent;
+  transition: text-decoration-color .2s ease, opacity .2s ease;
+}
+.closing button:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px }
+@media (hover: hover) {
+  .closing button:hover { text-decoration-color: currentColor }
+}
 .glance {
   display: inline-block;
   max-width: 100%;
@@ -297,6 +649,7 @@ blockquote {
 .head { transform-origin: 50% 56% }
 
 @media (prefers-reduced-motion: no-preference) {
+  #letter.entering article { animation: letter-settle .52s cubic-bezier(.22, 1, .36, 1) both }
   .waiting .glance { background-size: 0% .45em; background-position: left bottom }
   .seen .glance { animation: underline .52s ease-out }
   .waiting .shy .head { transform: rotate(-3deg) translateX(-5%) }
@@ -305,6 +658,62 @@ blockquote {
   .seen .shy i { animation: glance .35s .63s steps(1,end) backwards }
   .waiting .still .head { transform: none }
   .seen .still .head { animation: tilt .44s .26s ease-out backwards }
+  .waiting .ink-mark { background-size: 0% .36em; background-position: left bottom }
+  .seen .ink-mark { animation: underline-ink .55s .22s ease-out backwards }
+  .waiting.beat { opacity: 0; transform: translateY(6px) }
+  .seen.beat { transition: opacity .88s ease-out, transform .88s ease-out }
+  .waiting.ink-divider { opacity: 0; transform: scaleX(.86) }
+  .seen.ink-divider { transition: opacity .6s ease-out, transform .6s ease-out }
+  .waiting .shift-arrow { opacity: 0; transform: translateY(-6px) }
+  .seen .shift-arrow { transition: opacity .48s ease, transform .48s ease-out }
+  .waiting .afar { opacity: 0; transform: translateY(8px) }
+  .seen .afar { transition: opacity .65s ease-out, transform .65s ease-out }
+  .waiting .secret-hamster { opacity: 0; transform: translateY(8px) }
+  .seen .secret-hamster { transition: opacity .6s ease-out, transform .6s ease-out }
+  .waiting .qr-doodle { opacity: 0; transform: translateY(6px) rotate(-2deg) }
+  .seen .qr-doodle { transition: opacity .55s ease-out, transform .55s ease-out }
+  .secret-hamster.wiggle .hamster-sketch img { animation: hamster-wiggle .52s ease-in-out }
+  .confession-moment.sealed .hamster-stage .pose-hold { animation: note-bob 3.2s ease-in-out infinite }
+  .confession-moment.sealed .confession-ink { background-size: 0% .38em }
+  .confession-moment.revealed .confession-ink { animation: underline-confession .65s .3s ease-out backwards }
+  .confession-moment.revealed .hamster-stage .pose-happy { animation: happy-pop .48s cubic-bezier(.22, 1, .36, 1) }
+  .hamster-stage.hop img { animation: hamster-hop .42s ease-out }
+}
+@keyframes letter-settle {
+  from { opacity: 0; transform: translateY(8px) }
+  to { opacity: 1; transform: none }
+}
+@keyframes caret-blink {
+  0%, 49% { opacity: 1 }
+  50%, 100% { opacity: 0 }
+}
+@keyframes underline-ink {
+  from { background-position: left bottom; background-size: 0% .36em }
+  to { background-position: left bottom; background-size: 100% .36em }
+}
+@keyframes underline-confession {
+  from { background-position: left bottom; background-size: 0% .38em }
+  to { background-position: left bottom; background-size: 100% .38em }
+}
+@keyframes hamster-wiggle {
+  0%, 100% { transform: rotate(0) }
+  22% { transform: rotate(-5deg) translateY(-2px) }
+  52% { transform: rotate(4.5deg) translateY(-3px) }
+  78% { transform: rotate(-2deg) }
+}
+@keyframes note-bob {
+  0%, 100% { transform: translateY(0) }
+  50% { transform: translateY(-3.5px) }
+}
+@keyframes happy-pop {
+  0% { transform: scale(.88) translateY(4px) }
+  60% { transform: scale(1.04) translateY(-3px) }
+  100% { transform: scale(1) translateY(0) }
+}
+@keyframes hamster-hop {
+  0%, 100% { transform: translateY(0) scale(1) }
+  38% { transform: translateY(-7px) scale(1.03) }
+  72% { transform: translateY(-1px) scale(.99) }
 }
 @keyframes underline {
   from { background-position: left bottom; background-size: 0% .45em }
